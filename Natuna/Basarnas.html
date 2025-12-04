@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style5.css">
+</head>
+<body>
+    <!-- ================= HEADER / NAVBAR ================= -->
+<!-- Navbar -->
+  <header>
+    <div class="logo">
+        <img src="asset/logo.png" alt="Logo Pantai Natuna">
+    </div>
+
+    <nav>
+        <ul>
+            <!-- Search Button di Navbar -->
+            <div class="search-wrapper">
+    <input type="text" id="searchInput" placeholder="Cari..." onkeyup="searchContent()">
+
+    <button id="searchBtn" class="search-btn">
+        <i class="fas fa-search"></i>
+    </button>
+</div>
+
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#umkm">UMKM</a></li>
+            <li><a href="Basarnas.html">BASARNAS</a></li>
+            <li><a href="fasilitas.html">Fasilitas</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+   <section class="hero-section">
+  <img src="asset/basarnas_hal.jpg" alt="Pantai Natuna" class="hero-image">
+  <div class="hero-content">
+    <h1>Basarnas</h1>
+  </div>
+</section>
+ <!-- Dashboard Keselamatan Real-time -->
+<div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>📊 Dashboard Keselamatan Basarnas</h1>
+            <p>Prakiraan Kondisi Pantai Natuna - 7 Hari Ke Depan</p>
+        </div>
+        <!-- ========================================== -->
+<!-- SECTION: Prakiraan 7 Hari Keselamatan -->
+<!-- Tambahkan setelah section kondisi/dashboard -->
+<!-- ========================================== -->
+
+<section class="weekly-forecast-section">
+  <div class="container">
+    <!-- Header dengan Tab Navigation -->
+    <div class="forecast-header">
+      <h2>📊 Prakiraan Keselamatan 7 Hari</h2>
+      <div class="view-tabs">
+        <button class="tab-btn active" onclick="switchForecastView('cards')" data-view="cards">
+          <i class="fas fa-th-large"></i> Kartu
+        </button>
+        <button class="tab-btn" onclick="switchForecastView('list')" data-view="list">
+          <i class="fas fa-list"></i> List
+        </button>
+        <button class="tab-btn" onclick="switchForecastView('graph')" data-view="graph">
+          <i class="fas fa-chart-line"></i> Grafik
+        </button>
+      </div>
+    </div>
+    
+    <!-- Date Range -->
+    <div class="date-range-display">
+      <i class="fas fa-calendar-alt"></i>
+      <span id="forecastDateRange">Memuat...</span>
+    </div>
+    
+    <!-- CARDS VIEW -->
+    <div id="cardsView" class="forecast-view active">
+      <div class="forecast-grid" id="forecastCardsGrid">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+    
+    <!-- LIST VIEW -->
+    <div id="listView" class="forecast-view">
+      <div class="forecast-table-container">
+        <table class="forecast-table" id="forecastTable">
+          <thead>
+            <tr>
+              <th>Hari</th>
+              <th>Tanggal</th>
+              <th>Cuaca</th>
+              <th>🌡️ Suhu</th>
+              <th>🌊 Ombak</th>
+              <th>💨 Angin</th>
+              <th>☀️ UV</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="forecastTableBody">
+            <!-- Will be populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- GRAPH VIEW -->
+    <div id="graphView" class="forecast-view">
+      <div class="chart-container">
+        <h3>Tren Kondisi Keselamatan</h3>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #667eea;"></span>
+            <span>Ombak (m)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #ff6b6b;"></span>
+            <span>Angin (÷10 km/h)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #ffd93d;"></span>
+            <span>UV Index</span>
+          </div>
+        </div>
+        <div class="simple-chart" id="safetyChart">
+          <!-- Chart bars will be added here -->
+        </div>
+      </div>
+      
+      <!-- Recommendations -->
+      <div class="recommendations-box" id="weeklyRecommendations">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+    
+  </div>
+</section>
+        <!-- Tab Navigation -->
+        <div class="view-tabs">
+            <button class="tab-btn active" onclick="switchView('today')">
+                <i class="fas fa-clock"></i> Hari Ini
+            </button>
+            <button class="tab-btn" onclick="switchView('weekly')">
+                <i class="fas fa-calendar-week"></i> 7 Hari
+            </button>
+            <button class="tab-btn" onclick="switchView('chart')">
+                <i class="fas fa-chart-line"></i> Grafik
+            </button>
+        </div>
+        
+        <!-- TODAY VIEW -->
+        <div id="todayView" class="view-content active">
+            <div class="today-grid" id="todayGrid">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- WEEKLY VIEW -->
+        <div id="weeklyView" class="view-content">
+            <div class="weekly-container">
+                <div class="weekly-header">
+                    <h2>Prakiraan 7 Hari</h2>
+                    <span class="date-range" id="dateRange"></span>
+                </div>
+                <div class="forecast-grid" id="forecastGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- CHART VIEW -->
+        <div id="chartView" class="view-content">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2>Tren Kondisi 7 Hari</h2>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #667eea;"></div>
+                            <span>Ketinggian Ombak (m)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff6b6b;"></div>
+                            <span>Kecepatan Angin (km/h ÷ 10)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ffd93d;"></div>
+                            <span>UV Index</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wave Height Chart -->
+                <div class="simple-chart">
+                    <div class="chart-lines" id="waveChart"></div>
+                </div>
+            </div>
+            
+            <!-- Additional Info -->
+            <div class="chart-container">
+                <h2 style="color: #333; margin-bottom: 20px;">📋 Rekomendasi Keselamatan</h2>
+                <div id="weeklyRecommendations"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alertBanner" style="display: none;">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-content">
+        <h3 id="alertTitle">Peringatan!</h3>
+        <p id="alertMessage">Kondisi berbahaya terdeteksi</p>
+      </div>
+    </div>
+    
+    <!-- Kondisi Grid -->
+    <div class="kondisi-grid">
+      <!-- Cuaca -->
+      <div class="kondisi-card">
+        <div class="card-icon">🌤️</div>
+        <h3>Cuaca</h3>
+        <div class="card-value">
+          <span id="temperature">26</span>°C
+        </div>
+        <p class="card-desc">Berawan</p>
+        <span class="status-badge status-safe" id="weatherBadge">Aman</span>
+        <div class="card-update">Update: <span id="weatherUpdate">--:--</span></div>
+      </div>
+      
+      <!-- Ombak -->
+      <div class="kondisi-card">
+        <div class="card-icon">🌊</div>
+        <h3>Ketinggian Ombak</h3>
+        <div class="card-value">
+          <span id="waveHeight">0.3</span>m
+        </div>
+        <p class="card-desc">Kondisi Tenang</p>
+        <span class="status-badge status-safe" id="waveBadge">Aman</span>
+        <div class="card-update">Update: <span id="waveUpdate">--:--</span></div>
+      </div>
+      
+      <!-- Angin -->
+      <div class="kondisi-card">
+        <div class="card-icon">💨</div>
+        <h3>Kecepatan Angin</h3>
+        <div class="card-value">
+          <span id="windSpeed">20</span> km/h
+        </div>
+        <p class="card-desc">Sepoi-sepoi</p>
+        <span class="status-badge status-safe" id="windBadge">Aman</span>
+        <div class="card-update">Update: <span id="windUpdate">--:--</span></div>
+      </div>
+      
+      <!-- UV Index -->
+      <div class="kondisi-card">
+        <div class="card-icon">☀️</div>
+        <h3>UV Index</h3>
+        <div class="card-value">
+          <span id="uvIndex">5</span>/10
+        </div>
+        <p class="card-desc">Sedang</p>
+        <span class="status-badge status-warning" id="uvBadge">Hati-hati</span>
+        <div class="card-update">Update: <span id="uvUpdate">--:--</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========================================== -->
+<!-- SECTION: Quick Summary Widget (Optional) -->
+<!-- Bisa ditambahkan di sidebar atau atas -->
+<!-- ========================================== -->
+
+<div class="quick-summary-widget">
+  <h3>🎯 Ringkasan Minggu Ini</h3>
+  <div class="summary-stats">
+    <div class="stat-item">
+      <div class="stat-icon">✅</div>
+      <div class="stat-content">
+        <div class="stat-value" id="safeDaysCount">-</div>
+        <div class="stat-label">Hari Aman</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-content">
+        <div class="stat-value" id="warningDaysCount">-</div>
+        <div class="stat-label">Hari Hati-hati</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🚫</div>
+      <div class="stat-content">
+        <div class="stat-value" id="dangerDaysCount">-</div>
+        <div class="stat-label">Hari Berbahaya</div>
+      </div>
+    </div>
+  </div>
+  <div class="best-day-recommendation">
+    <strong>Hari Terbaik:</strong> 
+    <span id="bestDayRecommendation">Memuat...</span>
+  </div>
+</div>
+    <!-- About BASARNAS -->
+    <section id="basarnas" class="about-section">
+        <div class="container">
+            <div class="about-card">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Pantai Natuna -->
+    <section id="pantai" class="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="asset/basarnas_laut.jpg" alt="Pantai Natuna">
+            </div>
+            <div class="about-content">
+                <h2>ABOUT BASARNAS</h2>
+                <p>
+                    Basarnas (Badan Nasional Pencarian dan Pertolongan) memiliki tanggung jawab utama dalam menjaga keselamatan dan keamanan masyarakat di seluruh wilayah laut Indonesia.
+                    Melalui kesiapsiagaan dan peralatan yang memadai, tim Basarnas siap menghadapi situasi darurat kapan pun dan di mana pun.
+                    Informasi penting seperti cuaca, kondisi angin, serta gelombang menjadi bagian dari sistem integrasi yang mendukung tugas kemanusiaan ini.
+                </p>
+            </div>
+        </div>
+    </section>
+<section class="zona-section">
+  <div class="container">
+    <h2>Peta Zona Keselamatan</h2>
+    <div class="zona-container">
+      <div class="zona-map">
+        <div class="map-placeholder">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31605.948466085312!2d110.30817166315117!3d-8.025356292351834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7b00975eac533d%3A0x351bfe1453e22e36!2sPantai%20Parangtritis!5e0!3m2!1sid!2sid!4v1764841348810!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+         </iframe>
+          <p>Peta Interaktif Zona Keselamatan</p>
+        </div>
+        
+        <!-- Zone Markers -->
+        <div class="zone-marker zone-safe" data-info="Zona Aman - Cocok untuk Berenang">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="zone-marker zone-warning" data-info="Zona Hati-hati - Ombak Sedang">
+          <i class="fas fa-exclamation"></i>
+        </div>
+        <div class="zone-marker zone-danger" data-info="Zona Berbahaya - Dilarang Berenang">
+          <i class="fas fa-times"></i>
+        </div>
+      </div>
+      
+      <div class="zona-legend">
+        <h3>Keterangan Zona:</h3>
+        <div class="legend-item">
+          <span class="legend-color safe"></span>
+          <strong>Zona Aman</strong>
+          <p>Area aman untuk berenang dan bermain air</p>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color warning"></span>
+          <strong>Zona Hati-hati</strong>
+          <p>Waspadai ombak dan arus, gunakan pelampung</p>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color danger"></span>
+          <strong>Zona Berbahaya</strong>
+          <p>Dilarang berenang, rawan arus kuat</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sos-emergency">
+  <div class="container">
+    <div class="sos-grid">
+      <!-- SOS Button -->
+      <div class="sos-card">
+        <h2><i class="fas fa-life-ring"></i> Tombol Darurat</h2>
+        <div class="sos-button-wrapper">
+          <button class="sos-button" onclick="sendEmergencySOS()">
+            <span class="sos-icon">🚨</span>
+            <span class="sos-text">SOS</span>
+          </button>
+          <p class="sos-desc">Tekan untuk panggilan darurat ke Basarnas</p>
+        </div>
+      </div>
+      
+      <!-- Safety Tips -->
+      <div class="tips-card">
+        <h2><i class="fas fa-shield-alt"></i> Tips Keselamatan</h2>
+        <ul class="tips-list">
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span>Selalu perhatikan rambu keselamatan</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span>Jangan berenang saat ombak tinggi</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span>Gunakan pelampung untuk anak-anak</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span>Ikuti instruksi petugas Basarnas</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span>Hindari berenang sendirian</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="lapor-section" id="lapor">
+  <h2>Lapor Basarnas</h2>
+  <div class="lapor-container">
+    <div class="lapor-image">
+      <img src="asset/Lapor.png" alt="Basarnas Rescue">
+    </div>
+    <form id="laporForm" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Masukkan nama anda" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Masukkan email anda" required>
+      </div>
+
+      <div class="form-group">
+        <label>Telepon</label>
+        <input type="tel" id="telepon" placeholder="Masukkan nomor telepon" required>
+      </div>
+
+      <div class="form-group">
+        <label>Pesan / Laporan</label>
+        <textarea id="pesan" rows="4" placeholder="Tuliskan laporan anda..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Foto (opsional)</label>
+        <input type="file" id="foto" accept="image/*">
+      </div>
+
+      <button type="submit" class="btn-kirim">Kirim ke WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+
+
+    <!-- Footer -->
+    <!-- =============================== -->
+<!-- HUBUNGI KAMI SECTION -->
+<!-- =============================== -->
+
+<!-- Header -->
+<section class="hubungi-header">
+  <h1>Hubungi Kami</h1>
+</section>
+
+<!-- Kontainer utama -->
+<section class="hubungi-container">
+  <div class="hubungi-left">
+    <h2>GET IN TOUCH</h2>
+    <p><b>Alamat:</b><br>
+      Kawasan Marina<br>
+      Jalan Soekarno Hatta, Labuan Bajo<br>
+      West Manggarai, NTT 86711
+    </p>
+
+    <p><b>Email:</b> 
+      <a href="mailto:ahmadfizaky@gmail.com">ahmadfizaky@gmail.com</a>
+    </p>
+
+    <p><b>Phone:</b> +62 385 24-40234</p>
+    <p><b>WhatsApp:</b> +62 813-3848-9939</p>
+
+    <div class="more-info">
+      <h2>MORE INFORMATION</h2>
+      <div class="info-columns">
+        <div>
+          <a href="#">Contact Us</a>
+          <a href="#">Careers</a>
+          <a href="#">About</a>
+        </div>
+        <div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">News</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hubungi-right">
+    <h2>CONNECT WITH US</h2>
+    <div class="social-icons">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-whatsapp"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-youtube"></i>
+    </div>
+    <p class="part-of">PART OF: <strong>PT. INDONESIA PANTAI NATUNA</strong></p>
+  </div>
+</section>
+
+<script src="script3.js"></script>
+
+</body>
+</html>
